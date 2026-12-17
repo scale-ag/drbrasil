@@ -4,7 +4,7 @@ import {createMetaClient} from '../src/node/meta-client.js';
 import {refreshStart,dateInTimeZone,addDays,isIsoDate} from '../src/web/shared/dates.js';
 import {mergeRows} from '../src/web/shared/model.js';
 const baseConfig=JSON.parse(await readFile('config/dashboard.json','utf8'));
-const token=process.env.META_ACCESS_TOKEN;
+const token=process.env.META_ACCESS_TOKEN?.trim();
 const prev=await readFile('.work/live/snapshot.json','utf8').then(JSON.parse).catch(e=>{if(e.code!=='ENOENT')throw e});
 async function collect(acct){
  const config={...baseConfig,account_id:acct.id,timezone:acct.timezone};
@@ -18,14 +18,16 @@ async function collect(acct){
  const since=refreshStart(config.data_start,validPrevious?previous.coverage.until:null,today,config.reprocess_days);
  if(!isIsoDate(until)||until>today||since>until)throw Error('Período de coleta inválido');
  const fresh=[],accountDaily=[];let accountCents=0;
- const base={time_increment:1,...config.attribution,limit:500};
+ const base={time_increment:1,...config.attribution,limit:1000};
  const fields='account_id,date_start,date_stop,campaign_id,campaign_name,adset_id,adset_name,ad_id,ad_name,spend,impressions,inline_link_clicks,actions,instagram_profile_follow';
  const cents=v=>{if(!/^\d+(\.\d+)?$/.test(String(v)))throw Error('Gasto inválido');return Math.round(Number(v)*100);};
  for(let start=since;start<=until;start=addDays(start,config.window_days)){
   const end=[addDays(start,config.window_days-1),until].sort()[0];const time_range={since:start,until:end};
   console.log(start,end);let raw,total,expected,actual;
   for(let attempt=0;attempt<3;attempt++){
-   raw=await client.getAll('act_'+config.account_id+'/insights',{...base,level:'ad',fields,time_range});
+   // Inclui anúncios com entrega anterior e ações tardias. O corte continua no início do período solicitado.
+   const adRange={since:addDays(start,-14),until:end};
+   raw=(await client.getAll('act_'+config.account_id+'/insights',{...base,level:'ad',fields,time_range:adRange})).filter(r=>r.date_start>=start);
    total=await client.getAll('act_'+config.account_id+'/insights',{...base,level:'account',fields:'spend,date_start,impressions,inline_link_clicks,actions,instagram_profile_follow',time_range});
    expected=total.reduce((s,r)=>s+cents(r.spend),0);actual=raw.reduce((s,r)=>s+cents(r.spend),0);
    const closedAds=raw.filter(r=>r.date_start!==today),closedAccount=total.filter(r=>r.date_start!==today);
@@ -38,7 +40,7 @@ async function collect(acct){
   const matchesActions=()=>total.filter(r=>r.date_start!==today).every(r=>followCount(r.instagram_profile_follow)===raw.filter(a=>a.date_start===r.date_start).reduce((s,a)=>s+followCount(a.instagram_profile_follow),0)&&actionKeys.every(key=>actionValue(r,key)===raw.filter(a=>a.date_start===r.date_start).reduce((s,a)=>s+actionValue(a,key),0)));
   if(!matchesActions()){
    // A janela curta pode omitir ações de anúncios sem entrega no intervalo.
-   const expanded=await client.getAll('act_'+config.account_id+'/insights',{...base,level:'ad',fields,time_range:{since:config.data_start,until:end}});
+   const expanded=await client.getAll('act_'+config.account_id+'/insights',{...base,level:'ad',fields,time_range:{since:addDays(start,-31),until:end}});
    raw=expanded.filter(r=>r.date_start>=start&&r.date_start<=end);
    const closedAds=raw.filter(r=>r.date_start!==today),closedAccount=total.filter(r=>r.date_start!==today);
    const delta=Math.abs(closedAccount.reduce((s,r)=>s+cents(r.spend),0)-closedAds.reduce((s,r)=>s+cents(r.spend),0));
@@ -66,11 +68,10 @@ try{
  const available=await discovery.getAll('me/adaccounts',{fields:'id,name,business,currency,timezone_name',limit:500});
  const accounts=available.filter(a=>a.business?.id===baseConfig.business_id).map(a=>({id:a.id.slice(4),name:a.name,timezone:a.timezone_name}));
  for(const a of [...baseConfig.accounts,...(prev?.accounts||[])])if(!accounts.some(b=>b.id===a.id&&b.timezone===a.timezone))throw Error('Conta indisponível ou fuso alterado: '+a.id);
- const parts=[];
- for(const acct of accounts.slice().sort((a,b)=>a.id.localeCompare(b.id))){
+ const parts=await Promise.all(accounts.map(async acct=>{
  console.log('Coletando',acct.id);
- parts.push(await collect(acct));
- }
+ return collect(acct);
+ }));
 
  const today=dateInTimeZone(new Date(),baseConfig.timezone);
  const snapshot={accounts,business_id:baseConfig.business_id,source:'meta-marketing-api',kind:'production',generated_at:new Date().toISOString(),coverage:{since:baseConfig.data_start,until:today},today,metrics_available:parts[0].metrics_available,rows:parts.flatMap(p=>p.rows),parts:parts.map(({rows,...p})=>p)};
