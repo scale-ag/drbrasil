@@ -1,0 +1,256 @@
+/* Ajustes de layout no padrão visual Scale / Clínica PRC.
+   Cores sempre via variáveis de styles.css (tema claro e escuro). */
+
+/* ---------- Sidebar ---------- */
+.nav button.nav-item{width:100%;background:transparent;border:0;border-left:3px solid transparent;font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+.nav .nav-item.active{border-left-color:#5b7bf0}
+.nav .nav-item .ic{font-size:13px}
+
+/* ---------- Topbar ---------- */
+.ham{font:inherit}
+.topbar .updated{font-size:11.5px}
+.topbar .updated strong{white-space:nowrap}
+.period-picker{position:relative}
+.period-btn .period-ic{font-size:14px;line-height:1}
+.period-btn .period-label{font-variant-numeric:tabular-nums}
+.period-btn .period-caret{color:var(--muted);font-size:10px}
+.period-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:60;width:640px;max-width:94vw;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-pop,0 12px 40px rgba(0,0,0,.28));display:flex;flex-direction:column;overflow:hidden}
+.period-pop[hidden]{display:none}
+.pp-body{display:flex}
+.pp-presets{display:flex;flex-direction:column;gap:3px;padding:12px 10px;border-right:1px solid var(--border);min-width:150px;background:var(--bg)}
+.pp-preset{text-align:left;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.pp-preset:hover{background:var(--accent-light);border-color:var(--border)}
+.pp-preset.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.pp-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px;padding:12px 14px}
+.pp-cals{display:flex;gap:14px;min-width:0}
+.pp-cal{flex:1 1 0;min-width:0}
+.pp-cal-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.pp-cal-nav{display:flex;align-items:center;justify-content:space-between;margin:6px 0 4px}
+.pp-cal-month{font-size:12.5px;font-weight:600}
+.pp-nav{width:24px;height:24px;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer;font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.pp-nav:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.pp-nav:disabled{opacity:.35;cursor:default}
+.pp-dow,.pp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.pp-dow span{text-align:center;font-size:10px;color:var(--muted);padding:2px 0}
+.pp-day{aspect-ratio:1/1;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:50%;cursor:pointer;font:inherit;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center;padding:0;font-variant-numeric:tabular-nums}
+.pp-day:hover:not(:disabled):not(.empty){border-color:var(--accent)}
+.pp-day.empty{cursor:default}
+.pp-day:disabled{opacity:.28;cursor:not-allowed}
+.pp-day.in{background:var(--accent-light);border-radius:0}
+.pp-day.sel{background:var(--accent);color:#fff;font-weight:700}
+.pp-hint{font-size:11.5px;color:var(--muted);margin:0}
+.pp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--border);background:var(--bg)}
+.pp-range{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pp-actions{display:flex;gap:8px}
+
+/* ---------- Avisos ---------- */
+#banner:empty{display:none}
+#banner .notice{margin:12px 24px 0}
+#banner .notice + .notice{margin-top:8px}
+
+/* ---------- Funil de indicadores + evolução diária ---------- */
+.funnel-card{align-self:start}
+.funnel-card .note{line-height:1.55}
+.step .secs{gap:14px}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.chart-control{display:inline-flex;align-items:center;gap:8px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.chart-control .select{text-transform:none;letter-spacing:0;font-weight:400;min-height:30px;padding:4px 8px}
+.chart-host{min-height:240px}
+.panel > .note{padding:10px 15px 12px;line-height:1.55}
+.loading-state{min-height:220px;display:grid;place-items:center;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
+
+/* ---------- Tabelas ---------- */
+.tbl-daily{max-height:300px}
+.tbl-normal{max-height:260px}
+.tbl-double{max-height:420px}
+table.dt.drbrasil-dt{width:max-content;min-width:100%}
+table.dt.drbrasil-dt th,table.dt.drbrasil-dt td{white-space:nowrap;vertical-align:middle}
+table.dt.drbrasil-dt th.num,table.dt.drbrasil-dt td.num{text-align:right}
+table.dt.drbrasil-dt .dim{text-align:left;position:sticky;left:0;z-index:1;background:var(--surface);max-width:320px;min-width:150px;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--border)}
+table.dt.drbrasil-dt tbody th.dim{font-weight:500}
+table.dt.drbrasil-dt thead th.dim{z-index:3;background:var(--thead)}
+table.dt.drbrasil-dt tfoot .dim{z-index:3;background:var(--tfoot)}
+table.dt.drbrasil-dt tbody tr:nth-child(even) .dim{background:color-mix(in srgb,var(--surface) 97%,var(--ink))}
+table.dt.drbrasil-dt tbody tr:hover .dim{background:var(--accent-light)}
+table.dt.drbrasil-dt .row-uncovered td{text-align:left;font-style:italic}
+.table-chart-pair{--dim-width:300px;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:0}
+.table-chart-pair + .table-chart-pair{margin-top:16px}
+.table-chart-pair .thead-title{padding:12px 15px 0;font-weight:600;font-size:14px}
+.table-chart-pair .tbl-wrap{margin-top:8px}
+.pair-hint{font-size:12px;color:var(--muted);margin:2px 15px 0;line-height:1.5}
+/* As tabelas do Brasil Salles usam a coluna fixa própria (.dim), não as larguras da PRC. */
+.table-chart-pair table.dt.drbrasil-dt tr > :first-child{width:auto;min-width:150px;max-width:320px}
+@media(min-width:1000px){.table-chart-pair table.dt.drbrasil-dt td:nth-child(2),.table-chart-pair table.dt.drbrasil-dt th:nth-child(2){left:auto}.table-chart-pair table.dt.drbrasil-dt tbody td:nth-child(2){background:transparent}}
+
+/* ---------- Hierarquia Campanha → Conjunto → Anúncio ---------- */
+.drbrasil-hierarchy{display:flex;flex-direction:column;gap:8px}
+.tree-item{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;min-width:0}
+.tree-item.level-1{border-left-color:var(--chart-seg,#1baf7a)}
+.tree-item.level-2{border-left-color:var(--chart-cps,#e8a400)}
+.tree-item > summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:11px 15px}
+.tree-item > summary::-webkit-details-marker{display:none}
+.tree-item > summary:hover{background:var(--accent-light);border-radius:11px}
+.tree-head{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 320px}
+.tree-head::before{content:'▸';color:var(--muted);font-size:12px;transition:transform .15s;flex:none}
+.tree-item[open] > summary .tree-head::before{transform:rotate(90deg)}
+.tree-level,.tree-funnel{flex:none;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.tree-funnel{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.tree-name{font-weight:600;font-size:13px;overflow-wrap:anywhere;min-width:0}
+.tree-chips{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-end}
+.tree-chip{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+.tree-chip small{font-size:10px;color:var(--muted)}
+.tree-chip b{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tree-chip.spend b{color:var(--bad)}
+.tree-chip.result b{color:var(--accent)}
+.tree-body{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+.tree-body > .tbl-wrap{border:1px solid var(--border);border-radius:10px}
+.tree-id{font-size:11px;color:var(--muted);margin:0}
+.method{margin-top:20px}
+.method > summary{cursor:pointer;font-weight:600;font-size:13px}
+.empty-panel p{margin:0}
+
+.kw-search{display:flex;gap:6px;flex:1 1 260px;max-width:420px}
+.kw-search input{flex:1 1 auto;cursor:text}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:16px}
+.duo .table-chart-pair{margin:0;padding-bottom:6px}
+.clean-list{list-style:none;margin:8px 0 0;padding:0}
+.clean-list li{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:8px 15px;border-top:1px solid var(--border);font-size:12.5px}
+.li-main{font-weight:500;overflow-wrap:anywhere;flex:1 1 auto;min-width:0}
+.li-sub{font-size:11px;color:var(--muted);flex-basis:100%}
+.li-val{font-variant-numeric:tabular-nums}
+.pill{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.pill-ok{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.pill-bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+
+/* ---------- Responsivo ---------- */
+@media(max-width:1100px){.duo{grid-template-columns:1fr}}
+@media(max-width:900px){
+ #banner .notice{margin:12px 14px 0}
+ .topbar{gap:8px}
+ .period-picker{flex:1 1 100%}
+ .period-btn{width:100%;justify-content:space-between}
+ .period-pop{width:100%;max-width:none}
+ .tree-chips{justify-content:flex-start}
+ .tree-chip{align-items:flex-start}
+}
+@media(max-width:560px){
+ .pp-body{flex-direction:column}
+ .pp-presets{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--border);min-width:0}
+ .pp-cals{flex-direction:column;gap:8px}
+ .pp-day{aspect-ratio:auto;height:28px;border-radius:8px}
+ .pp-day.sel{border-radius:8px}
+ .pp-main{padding:10px 12px}
+ .table-chart-pair table.dt.drbrasil-dt tr > :first-child,table.dt.drbrasil-dt .dim{max-width:150px;min-width:110px;white-space:normal}
+ .kw-search{max-width:none}
+}
+
+.period-pop .pp-body{overflow:auto;overscroll-behavior:contain}
+.period-pop .pp-foot{flex-shrink:0;flex-wrap:wrap}
+.period-pop .pp-actions{margin-left:auto}
+@media(max-width:900px){
+ .period-pop .pp-presets{flex-shrink:0}
+ .period-pop .pp-main{flex:1 1 0}
+}
+
+/* Celular e tablet: período e imposto sempre visíveis, ações junto aos filtros. */
+.btn.filter-toggle{display:none}
+@media screen and (max-width:900px){
+ .topbar{gap:6px 8px;padding:8px 12px;position:sticky}
+ .topbar.filters-open{position:static}
+ html{scroll-padding-top:165px}
+ .tbl-wrap:has(.drbrasil-dt)::before{content:"Deslize para ver mais colunas  ↔";display:block;padding:5px 10px;color:var(--muted);background:var(--surface);font-size:11px}
+ .topbar .spacer{display:none}
+ .ham,.btn,.select,.tax-toggle,.nav-item{min-height:44px}
+ .ham{width:44px;flex:none}
+ .sidebar{overflow:auto;overscroll-behavior:contain}
+ .nav .nav-item{min-height:50px}
+ body.nav-open,body:has(.period-pop:not([hidden])){overflow:hidden}
+ .ptitle{flex:1;min-width:0;font-size:clamp(14px,4vw,17px);white-space:normal;line-height:1.25}
+ .btn.filter-toggle{display:inline-flex;justify-content:center;padding-inline:10px;font-size:14px;font-weight:600}
+ .filter-toggle[aria-expanded=true],.filter-toggle.has-selection{color:var(--accent);border-color:var(--accent)}
+ .topbar:not(.filters-open) + .subbar,.topbar:not(.filters-open) > .btn:not(.filter-toggle){display:none}
+ .topbar > .btn:not(.filter-toggle){order:2;flex:1 1 auto;padding-inline:6px;justify-content:center}
+ .topbar .updated{line-height:1.35;text-align:right;margin-left:auto}
+ .topbar .tax-toggle{gap:6px}
+ .period-btn{font-size:14px;padding:6px 10px;white-space:normal}
+ .period-label{line-height:1.35}
+ .period-pop{position:fixed;inset:0!important;margin:auto;width:min(760px,96vw);height:fit-content;max-height:94vh!important;max-height:94dvh!important;box-shadow:0 0 0 100vmax #0009}
+ .pp-body{min-height:0}
+ .pp-preset,.pp-nav,.pp-day{font-size:14px;min-height:38px}
+ .pp-day{aspect-ratio:auto}
+ .pp-nav{width:40px;font-size:21px}
+ .pp-cal-month{font-size:15px}
+ .pp-cal-title{font-size:12px}
+ .pp-foot{gap:6px;padding:8px 12px}
+ .pp-actions .btn{padding-inline:18px}
+ .subbar{align-items:end;padding:12px}
+ .subbar .field{font-size:11px}
+ .select,.chart-control .select{font-size:16px;min-height:44px}
+ .chart-control,.kw-search{max-width:100%;min-width:0}
+ .chart-control .select,.kw-search input{flex:1;min-width:0;text-overflow:ellipsis}
+ #banner .notice{margin:10px 12px 0;padding:8px 10px;line-height:1.4}
+ .page-content{padding:12px 12px calc(30px + env(safe-area-inset-bottom))}
+ .sec-title{font-size:11px;line-height:1.45;margin-bottom:9px}
+ .funnel-grid,.duo{grid-template-columns:minmax(0,1fr);gap:12px}
+ .funnel-card{padding:10px}
+ .funnel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .step{padding:10px;gap:6px;min-width:0}
+ .step.hl-gasto{grid-column:1/-1}
+ .step:not(.hl-gasto){flex-direction:column;align-items:stretch;justify-content:flex-start}
+ .step:not(.hl-gasto) .secs{margin:0;text-align:left;justify-content:start}
+ .step:not(.hl-gasto) .secs > div{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+ .s-label{font-size:11px;margin:0}
+ .s-val{font-size:13px}
+ .m-label{font-size:12px;line-height:1.35}
+ .step .m-val{margin-top:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+ .step.hl-gasto .m-val{font-size:clamp(20px,5.8vw,26px)}
+ .panel-chart{padding:12px 10px 6px}
+ .panel-head{gap:4px}
+ .chart-control{width:100%}
+ .tbl-wrap{overscroll-behavior-x:contain;scrollbar-color:var(--muted) var(--surface)}
+ .table-chart-pair table.dt.drbrasil-dt tr > :first-child,table.dt.drbrasil-dt .dim{min-width:90px;max-width:clamp(105px,35vw,205px);white-space:normal;overflow-wrap:anywhere}
+ table.dt.drbrasil-dt td,table.dt.drbrasil-dt th{padding:9px 8px}
+ .tree-item > summary{padding:12px 10px;gap:10px}
+ .tree-head{flex-wrap:wrap;gap:6px}
+ .tree-name{flex:1 1 100%;font-size:14px}
+ .tree-chips{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:9px 5px}
+ .tree-chip small{font-size:11px;margin-bottom:3px}
+ .tree-chip b{white-space:normal;overflow-wrap:anywhere}
+ .tree-body{padding:0 5px 7px}
+ .tree-id{padding-inline:6px}
+ .tree-item > summary:hover{background:transparent}
+ .clean-list li{padding:10px}
+ .li-sub,.pair-hint,.note{overflow-wrap:anywhere}
+}
+@media screen and (max-width:700px){
+ .pp-body{flex-direction:column}
+ .period-pop .pp-main{flex:0 0 auto}
+ .pp-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:7px;border:0;border-bottom:1px solid var(--border)}
+ .pp-preset{white-space:normal;text-align:center;padding:5px 2px;font-size:13px;min-height:42px}
+ .pp-cals{flex-direction:column;gap:16px}
+ .pp-day{border-radius:8px;height:clamp(38px,10vw,46px)}
+ .pp-foot{justify-content:center}
+ .period-pop .pp-actions{margin:0;flex:auto}
+ .pp-actions .btn{flex:1;justify-content:center}
+ .pp-range{font-size:14px}
+ .subbar .field{grid-column:1/-1}
+ .subbar > .btn{grid-column:1/-1;justify-content:center}
+}
+@media screen and (max-width:365px){
+ .page-content,.topbar{padding-inline:8px}
+ .topbar{gap:5px}
+ .topbar .updated{font-size:10.5px}
+ .topbar .tax-toggle{font-size:11px;gap:4px}
+ .period-btn{font-size:12px}
+ .btn.filter-toggle{font-size:12px;padding-inline:7px}
+ .funnel-card{padding:7px}
+ .step{padding:8px}
+ .step .secs{gap:7px}
+ .step.hl-gasto .m-val{font-size:19px}
+ .s-val{font-size:12px}
+ .step .m-val{font-size:18px}
+}
+@media screen and (max-height:600px) and (max-width:900px){
+ .topbar{position:static}
+ html{scroll-padding-top:0}
+}

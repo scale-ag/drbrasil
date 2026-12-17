@@ -1,0 +1,51 @@
+{
+  "client": "Dr. Brasil Salles",
+  "account_name": "Dr. Brasil Salles",
+  "business_id": "128886768605019",
+  "timezone": "America/Sao_Paulo",
+  "currency": "BRL",
+  "data_start": "2026-09-01",
+  "api_version": "v25.0",
+  "reprocess_days": 28,
+  "window_days": 120,
+  "refresh_minutes": 10,
+  "base_path": "/drbrasil/",
+  "tax": {
+    "factor": 1.1385,
+    "enabled_by_default": true,
+    "label": "Padrão Scale · +13,85%",
+    "basis": "Mesmo fator da referência PRC; aplicado uma única vez ao gasto bruto. Não substitui a nota fiscal."
+  },
+  "attribution": {
+    "use_unified_attribution_setting": true,
+    "action_report_time": "impression"
+  },
+  "validation": {},
+  "accounts": [
+    {
+      "id": "995176270203624",
+      "name": "CA - DR BRASIL - CRANIUM",
+      "timezone": "America/Manaus"
+    },
+    {
+      "id": "272416909139461",
+      "name": "CA - BRASIL SALES - P",
+      "timezone": "America/Campo_Grande"
+    },
+    {
+      "id": "1366825058219025",
+      "name": "CA 02 - Dr. Brasil",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "id": "25909427065387287",
+      "name": "CA 03 - Brasil Sales Mentor",
+      "timezone": "America/Cuiaba"
+    },
+    {
+      "id": "2033752284254356",
+      "name": "CA BRASIL SALES - SCALE",
+      "timezone": "America/Manaus"
+    }
+  ]
+}

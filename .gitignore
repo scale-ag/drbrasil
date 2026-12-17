@@ -1,0 +1,10 @@
+.work/
+dist/
+node_modules/
+.env*
+*.key
+*.token
+*.log
+
+*.dpapi
+scripts/secret-setup.mjs

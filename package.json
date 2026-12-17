@@ -1,0 +1,1 @@
+{"name":"drbrasil","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"test":"node --test test/*.test.js","collect":"node scripts/collect.mjs","build":"node scripts/build.mjs","preview":"node scripts/serve.mjs","validate":"node scripts/validate.mjs"}}
