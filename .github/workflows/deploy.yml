@@ -2,19 +2,19 @@ name: Atualizar dashboard Dr. Brasil Salles
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '7,17,27,37,47,57 * * * *'
 permissions:
   contents: read
-concurrency:
-  group: drbrasil-pages
-  cancel-in-progress: false
 jobs:
   build:
     if: github.repository == 'scale-ag/drbrasil' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.PUBLIC_DATA_APPROVED == 'true')
     runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: drbrasil-collector
+      cancel-in-progress: false
     outputs:
-      meta: ${{ steps.meta.outcome }}
-    timeout-minutes: 25
+      times: ${{ steps.record.outputs.times }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -23,33 +23,60 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - run: npm test
       - run: node scripts/fetch-base.mjs
-        if: vars.PUBLIC_DATA_APPROVED == 'true'
+      - id: check
+        run: node scripts/check-refresh.mjs prepare
+      - run: npm test
+        if: steps.check.outputs.refresh == 'true'
       - id: meta
         name: Atualizar Meta preservando a última coleta em caso de falha
-        run: node scripts/collect.mjs
+        if: steps.check.outputs.refresh == 'true'
+        run: |
+          timeout 220s node scripts/collect.mjs || {
+            sleep 5
+            timeout 160s node scripts/collect.mjs
+          }
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
       - run: npm run build
+        if: steps.check.outputs.refresh == 'true'
       - run: npm run validate
+        if: steps.check.outputs.refresh == 'true'
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+      - id: record
+        if: steps.check.outputs.refresh == 'true' && vars.PUBLIC_DATA_APPROVED == 'true'
+        run: node scripts/check-refresh.mjs record
+      - name: Confirmar autorização da publicação
+        if: steps.check.outputs.refresh == 'true' && vars.PUBLIC_DATA_APPROVED == 'true'
+        env:
+          PUBLIC_DATA_APPROVED: ${{ vars.PUBLIC_DATA_APPROVED }}
+        run: test "$PUBLIC_DATA_APPROVED" = "true"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
-        if: vars.PUBLIC_DATA_APPROVED == 'true'
+        if: steps.check.outputs.refresh == 'true' && vars.PUBLIC_DATA_APPROVED == 'true'
         with:
           path: dist
           retention-days: 1
   deploy:
+    if: needs.build.outputs.times != ''
+    timeout-minutes: 5
+    env:
+      EXPECTED: ${{ needs.build.outputs.times }}
     needs: build
-    if: vars.PUBLIC_DATA_APPROVED == 'true'
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node scripts/check-refresh.mjs guard
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
         id: deployment
+      - name: Verificar os horários da Meta e do Google no painel público
+        run: node scripts/check-refresh.mjs verify
