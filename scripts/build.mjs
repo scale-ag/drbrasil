@@ -13,6 +13,6 @@ const sourceFiles=[];async function list(dir){for(const e of await readdir(dir,{
 const digest=createHash('sha256');for(const p of sourceFiles.sort())digest.update(await readFile(p));
 const version=digest.digest('hex').slice(0,12);
 for(const p of sourceFiles){let t=await readFile(p,'utf8');if(p.endsWith('.js'))t=t.replace(/(['"])(\.{1,2}\/[^'"\n]+\.js)\1/g,(_,q,url)=>q+url+'?v='+version+q);if(p.endsWith('.html'))t=t.replace(/(src|href)="(\.\/[^"?]+\.(?:js|css))"/g,(_,attr,url)=>`${attr}="${url}?v=${version}"`);await writeFile(path.join('dist',path.relative('src/web',p)),t);}
-await writeFile('dist/data/version.json',JSON.stringify({version,built_at:new Date().toISOString()}));
 const publicConfig={...config,accounts:snapshot.accounts||config.accounts};
 await writeFile('dist/data/config.json',JSON.stringify(publicConfig));await writeFile('dist/data/snapshot.json',JSON.stringify(snapshot));await writeFile('dist/.nojekyll','');console.log(`Build ${preview?'de prévia':'de produção'} concluído.`);
+await writeFile('dist/data/version.json',JSON.stringify({version,meta:snapshot.generated_at,built_at:new Date().toISOString()}));
