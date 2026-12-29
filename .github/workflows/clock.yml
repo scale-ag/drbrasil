@@ -22,7 +22,7 @@ jobs:
       - name: Iniciar coleta e publicação
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy.yml --repo "$GITHUB_drbrasilSITORY" --ref main
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
   next:
     needs: collect
     if: "!cancelled() && needs.collect.outputs.started != '' && vars.PUBLIC_DATA_APPROVED == 'true'"
@@ -39,4 +39,4 @@ jobs:
         run: |
           set -eu
           test "$(( $(date +%s) - STARTED ))" -ge 590
-          gh workflow run clock.yml --repo "$GITHUB_drbrasilSITORY" --ref main
+          gh workflow run clock.yml --repo "$GITHUB_REPOSITORY" --ref main
