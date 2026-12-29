@@ -1,0 +1,42 @@
+name: Ciclo de atualização do painel
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '24 * * * *'
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: scale-clock
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'scale-ag/drbrasil' && github.ref == 'refs/heads/main' && vars.PUBLIC_DATA_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      started: ${{ steps.mark.outputs.started }}
+    steps:
+      - id: mark
+        run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+      - name: Iniciar coleta e publicação
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_drbrasilSITORY" --ref main
+  next:
+    needs: collect
+    if: "!cancelled() && needs.collect.outputs.started != '' && vars.PUBLIC_DATA_APPROVED == 'true'"
+    environment:
+      name: intervalo-10min
+      deployment: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Programar próximo ciclo somente após o intervalo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STARTED: ${{ needs.collect.outputs.started }}
+        run: |
+          set -eu
+          test "$(( $(date +%s) - STARTED ))" -ge 590
+          gh workflow run clock.yml --repo "$GITHUB_drbrasilSITORY" --ref main
